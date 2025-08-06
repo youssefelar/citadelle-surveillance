@@ -1,0 +1,70 @@
+# Core Django requirements
+Django>=4.2,<5.0
+Pillow>=10.0.0  # For image handling
+
+# Database support
+# For PostgreSQL (production):
+# psycopg2-binary>=2.9.0
+
+# For MySQL (alternative):
+# mysqlclient>=2.1.0
+
+# Security and utilities
+django-environ>=0.10.0  # Environment variables management
+whitenoise>=6.5.0  # Static file serving for production
+
+# Development and debugging
+django-debug-toolbar>=4.0.0  # For development only
+django-extensions>=3.2.0  # Useful development commands
+
+# Forms and widgets
+django-widget-tweaks>=1.4.12  # Form widget customization
+django-crispy-forms>=2.0  # Better form rendering
+crispy-bootstrap5>=0.7  # Bootstrap 5 support for crispy forms
+
+# Content management
+django-ckeditor>=6.6.1  # Rich text editor
+django-imagekit>=4.1.0  # Image processing and thumbnails
+django-mptt>=0.14.0  # Modified Preorder Tree Traversal for hierarchical data
+
+# SEO and optimization
+django-meta>=2.2.0  # Meta tags management
+django-sitemap>=2.2  # XML sitemaps
+django-robots>=5.0  # robots.txt management
+
+# Internationalization
+django-modeltranslation>=0.18.0  # Model field translations (optional)
+
+# API and data export (optional)
+djangorestframework>=3.14.0  # REST API support
+django-filter>=23.0  # Filtering for APIs and views
+django-import-export>=3.2.0  # Data import/export
+
+# Email and communication
+django-anymail>=10.0  # Email service integration
+
+# Performance and caching
+django-cache-machine>=1.2.0  # Automatic caching
+redis>=4.5.0  # Redis support for caching and sessions
+
+# Monitoring and logging (production)
+sentry-sdk>=1.25.0  # Error tracking
+django-health-check>=3.17.0  # Health check endpoints
+
+# Security
+django-ratelimit>=4.0.0  # Rate limiting
+django-honeypot>=1.0.3  # Spam protection for forms
+
+# File handling
+django-storages>=1.13.0  # Cloud storage support (AWS S3, etc.)
+boto3>=1.26.0  # AWS SDK (if using S3)
+
+# Development tools
+factory-boy>=3.2.1  # Test data generation
+faker>=19.0.0  # Fake data generation
+pytest-django>=4.5.2  # Testing framework
+coverage>=7.2.0  # Code coverage
+
+# Production server
+gunicorn>=21.0.0  # WSGI server
+uvicorn>=0.22.0  # ASGI server (for async features)

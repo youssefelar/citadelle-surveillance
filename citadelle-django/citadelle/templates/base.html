@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="{% load i18n %}{% get_current_language as LANGUAGE_CODE %}{{ LANGUAGE_CODE }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <!-- SEO Meta Tags -->
+    <title>{% block title %}{{ site_settings.site_name }}{% endblock %}</title>
+    <meta name="description" content="{% block meta_description %}{{ site_settings.site_description|default:'Services de surveillance et sécurité professionnels' }}{% endblock %}">
+    <meta name="keywords" content="{% block meta_keywords %}surveillance, sécurité, protection, alarme, vidéosurveillance{% endblock %}">
+    <meta name="author" content="{{ site_settings.site_name }}">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.build_absolute_uri }}">
+    <meta property="og:title" content="{% block og_title %}{% block title %}{{ site_settings.site_name }}{% endblock %}{% endblock %}">
+    <meta property="og:description" content="{% block og_description %}{{ site_settings.site_description|default:'Services de surveillance et sécurité professionnels' }}{% endblock %}">
+    <meta property="og:image" content="{% block og_image %}{% load static %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-default.jpg' %}{% endblock %}">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="{{ request.build_absolute_uri }}">
+    <meta property="twitter:title" content="{% block twitter_title %}{% block title %}{{ site_settings.site_name }}{% endblock %}{% endblock %}">
+    <meta property="twitter:description" content="{% block twitter_description %}{{ site_settings.site_description|default:'Services de surveillance et sécurité professionnels' }}{% endblock %}">
+    <meta property="twitter:image" content="{% block twitter_image %}{% load static %}{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-default.jpg' %}{% endblock %}">
+    
+    <!-- Favicon -->
+    {% if site_settings.favicon %}
+        <link rel="icon" type="image/x-icon" href="{{ site_settings.favicon.url }}">
+    {% else %}
+        {% load static %}
+        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    {% endif %}
+    
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/main.css' %}">
+    
+    {% block extra_css %}{% endblock %}
+    
+    <!-- Google Analytics -->
+    {% if site_settings.google_analytics_id %}
+        <script async src="https://www.googletagmanager.com/gtag/js?id={{ site_settings.google_analytics_id }}"></script>
+        <script>
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '{{ site_settings.google_analytics_id }}');
+        </script>
+    {% endif %}
+</head>
+
+<body class="{% block body_class %}{% endblock %}">
+    
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top">
+        <div class="container">
+            <!-- Brand/Logo -->
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'website:home' %}">
+                {% if site_settings.logo %}
+                    <img src="{{ site_settings.logo.url }}" alt="{{ site_settings.site_name }}" height="40" class="me-2">
+                {% else %}
+                    <i class="fas fa-shield-alt me-2"></i>
+                {% endif %}
+                <span class="fw-bold">{{ site_settings.site_name }}</span>
+            </a>
+            
+            <!-- Mobile toggle -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Navigation items -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'website:home' %}">Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'website:service_list' %}">Services</a>
+                    </li>
+                    {% for menu_item in main_menu %}
+                        <li class="nav-item">
+                            <a class="nav-link" href="{{ menu_item.get_url }}"
+                               {% if menu_item.target_blank %}target="_blank"{% endif %}>
+                                {% if menu_item.icon %}<i class="{{ menu_item.icon }} me-1"></i>{% endif %}
+                                {{ menu_item.title }}
+                            </a>
+                        </li>
+                    {% endfor %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'website:contact' %}">Contact</a>
+                    </li>
+                </ul>
+                
+                <!-- Search form -->
+                <form class="d-flex ms-3" method="get" action="{% url 'website:search' %}">
+                    <input class="form-control form-control-sm me-2" type="search" 
+                           name="q" placeholder="Rechercher..." value="{{ request.GET.q }}">
+                    <button class="btn btn-outline-light btn-sm" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main content -->
+    <main class="pt-5 mt-3">
+        {% if messages %}
+            <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+        
+        {% block content %}{% endblock %}
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <h5 class="text-primary-light mb-3">{{ site_settings.site_name }}</h5>
+                    <p class="mb-3">{{ site_settings.site_description }}</p>
+                    
+                    <!-- Social links -->
+                    <div class="social-links">
+                        {% if site_settings.social_facebook %}
+                            <a href="{{ site_settings.social_facebook }}" target="_blank" class="text-light me-3">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                        {% endif %}
+                        {% if site_settings.social_twitter %}
+                            <a href="{{ site_settings.social_twitter }}" target="_blank" class="text-light me-3">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                        {% endif %}
+                        {% if site_settings.social_linkedin %}
+                            <a href="{{ site_settings.social_linkedin }}" target="_blank" class="text-light me-3">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                        {% endif %}
+                        {% if site_settings.social_instagram %}
+                            <a href="{{ site_settings.social_instagram }}" target="_blank" class="text-light me-3">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 mb-4">
+                    <h6 class="text-primary-light mb-3">Navigation</h6>
+                    <ul class="list-unstyled">
+                        <li><a href="{% url 'website:home' %}" class="text-light-hover">Accueil</a></li>
+                        <li><a href="{% url 'website:service_list' %}" class="text-light-hover">Services</a></li>
+                        {% for menu_item in footer_menu %}
+                            <li>
+                                <a href="{{ menu_item.get_url }}" class="text-light-hover"
+                                   {% if menu_item.target_blank %}target="_blank"{% endif %}>
+                                    {{ menu_item.title }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                        <li><a href="{% url 'website:contact' %}" class="text-light-hover">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h6 class="text-primary-light mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        {% for service in featured_services %}
+                            <li>
+                                <a href="{{ service.get_absolute_url }}" class="text-light-hover">
+                                    {{ service.title }}
+                                </a>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
+                <div class="col-lg-3 mb-4">
+                    <h6 class="text-primary-light mb-3">Contact</h6>
+                    {% if site_settings.contact_address %}
+                        <p class="mb-2">
+                            <i class="fas fa-map-marker-alt me-2"></i>
+                            {{ site_settings.contact_address|linebreaksbr }}
+                        </p>
+                    {% endif %}
+                    {% if site_settings.contact_phone %}
+                        <p class="mb-2">
+                            <i class="fas fa-phone me-2"></i>
+                            <a href="tel:{{ site_settings.contact_phone }}" class="text-light-hover">
+                                {{ site_settings.contact_phone }}
+                            </a>
+                        </p>
+                    {% endif %}
+                    {% if site_settings.contact_email %}
+                        <p class="mb-2">
+                            <i class="fas fa-envelope me-2"></i>
+                            <a href="mailto:{{ site_settings.contact_email }}" class="text-light-hover">
+                                {{ site_settings.contact_email }}
+                            </a>
+                        </p>
+                    {% endif %}
+                </div>
+            </div>
+            
+            <hr class="my-4">
+            
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; {% now "Y" %} {{ site_settings.site_name }}. Tous droits réservés.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <small class="text-muted">
+                        Développé avec <i class="fas fa-heart text-danger"></i> et Django
+                    </small>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="{% static 'js/main.js' %}"></script>
+    
+    {% block extra_js %}{% endblock %}
+    
+</body>
+</html>

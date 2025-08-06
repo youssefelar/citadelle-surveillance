@@ -1,0 +1,288 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+
+{% block title %}Contact - {{ site_settings.site_name }}{% endblock %}
+
+{% block meta_description %}Contactez Citadelle Surveillance pour vos besoins de sécurité et surveillance. Devis gratuit et conseils personnalisés.{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="text-center mb-5">
+                <h1 class="display-4 fw-bold">Contactez-nous</h1>
+                <p class="lead">
+                    Nous sommes là pour répondre à toutes vos questions et vous accompagner 
+                    dans votre projet de sécurisation.
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <div class="row g-5">
+        <!-- Formulaire de contact -->
+        <div class="col-lg-8">
+            <div class="card shadow-custom">
+                <div class="card-header bg-gradient-primary text-white">
+                    <h3 class="card-title mb-0">
+                        <i class="fas fa-envelope me-2"></i>
+                        Envoyez-nous un message
+                    </h3>
+                </div>
+                
+                <div class="card-body">
+                    <form method="post" id="contact-form" novalidate>
+                        {% csrf_token %}
+                        
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.name.label_tag }}
+                                    {% render_field form.name %}
+                                    {% if form.name.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form.name.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.email.label_tag }}
+                                    {% render_field form.email %}
+                                    {% if form.email.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form.email.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.phone.label_tag }}
+                                    {% render_field form.phone type="tel" %}
+                                    {% if form.phone.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form.phone.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    {{ form.company.label_tag }}
+                                    {% render_field form.company %}
+                                    {% if form.company.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form.company.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    {{ form.subject.label_tag }}
+                                    {% render_field form.subject %}
+                                    {% if form.subject.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form.subject.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="mb-3">
+                                    {{ form.message.label_tag }}
+                                    {% render_field form.message %}
+                                    {% if form.message.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form.message.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="col-12">
+                                <div class="form-check mb-3">
+                                    {% render_field form.consent %}
+                                    {{ form.consent.label_tag }}
+                                    {% if form.consent.errors %}
+                                        <div class="invalid-feedback d-block">
+                                            {{ form.consent.errors.0 }}
+                                        </div>
+                                    {% endif %}
+                                    <div class="form-text">
+                                        {{ form.consent.help_text }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-paper-plane me-2"></i>
+                                Envoyer le message
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Informations de contact -->
+        <div class="col-lg-4">
+            <div class="card shadow-custom mb-4">
+                <div class="card-header bg-secondary text-white">
+                    <h4 class="card-title mb-0">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Nos coordonnées
+                    </h4>
+                </div>
+                
+                <div class="card-body">
+                    {% if site_settings.contact_address %}
+                    <div class="contact-item mb-3">
+                        <div class="d-flex">
+                            <div class="contact-icon text-primary me-3">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Adresse</h6>
+                                <p class="mb-0 text-muted">
+                                    {{ site_settings.contact_address|linebreaksbr }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if site_settings.contact_phone %}
+                    <div class="contact-item mb-3">
+                        <div class="d-flex">
+                            <div class="contact-icon text-primary me-3">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Téléphone</h6>
+                                <a href="tel:{{ site_settings.contact_phone }}" 
+                                   class="text-decoration-none">
+                                    {{ site_settings.contact_phone }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    {% if site_settings.contact_email %}
+                    <div class="contact-item mb-3">
+                        <div class="d-flex">
+                            <div class="contact-icon text-primary me-3">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Email</h6>
+                                <a href="mailto:{{ site_settings.contact_email }}" 
+                                   class="text-decoration-none">
+                                    {{ site_settings.contact_email }}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="contact-item">
+                        <div class="d-flex">
+                            <div class="contact-icon text-primary me-3">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div>
+                                <h6 class="mb-1">Horaires</h6>
+                                <p class="mb-0 text-muted">
+                                    Lun - Ven: 8h00 - 18h00<br>
+                                    Sam: 9h00 - 12h00<br>
+                                    Urgences: 24h/24
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card shadow-custom">
+                <div class="card-header bg-info text-white">
+                    <h5 class="card-title mb-0">
+                        <i class="fas fa-question-circle me-2"></i>
+                        Besoin d'aide ?
+                    </h5>
+                </div>
+                
+                <div class="card-body">
+                    <p class="mb-3">
+                        Vous avez une question urgente ou besoin d'une intervention rapide ?
+                    </p>
+                    
+                    <div class="d-grid gap-2">
+                        {% if site_settings.contact_phone %}
+                        <a href="tel:{{ site_settings.contact_phone }}" 
+                           class="btn btn-success">
+                            <i class="fas fa-phone me-2"></i>
+                            Appeler maintenant
+                        </a>
+                        {% endif %}
+                        
+                        <a href="{% url 'website:service_list' %}" 
+                           class="btn btn-outline-primary">
+                            <i class="fas fa-list me-2"></i>
+                            Voir nos services
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(74, 144, 226, 0.1);
+    flex-shrink: 0;
+}
+
+.contact-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #eee;
+}
+
+.contact-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.field-focused .form-label {
+    color: var(--accent-blue);
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Initialize search functionality for better UX
+    initializeSearch();
+});
+</script>
+{% endblock %}
