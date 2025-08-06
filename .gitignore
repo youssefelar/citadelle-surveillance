@@ -1,0 +1,130 @@
+# WordPress Core Files
+*.log
+wp-config.php
+wp-content/advanced-cache.php
+wp-content/backup-db/
+wp-content/backups/
+wp-content/blogs.dir/
+wp-content/cache/
+wp-content/upgrade/
+wp-content/uploads/
+wp-content/mu-plugins/
+wp-content/wp-cache-config.php
+wp-content/plugins/hello.php
+
+# WordPress Debug
+wp-content/debug.log
+
+# Uploads - Media files (très volumineux)
+wp-content/uploads/*
+!wp-content/uploads/.gitkeep
+
+# Cache folders
+wp-content/cache/
+wp-content/w3tc-config/
+wp-content/w3tc-cache/
+wp-content/tmp/
+
+# Backup files
+*.sql
+*.sql.gz
+*.tar.gz
+*.zip
+*.rar
+*.7z
+backup/
+backups/
+database_backup.sql
+
+# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE Files
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*~
+
+# Node modules (si présent)
+node_modules/
+
+# Composer
+vendor/
+composer.lock
+
+# Environment files
+.env
+.env.*
+
+# Large media files
+*.mp4
+*.mov
+*.avi
+*.mpg
+*.mpeg
+*.wmv
+*.flv
+*.webm
+*.mp3
+*.wav
+*.flac
+*.ogg
+
+# Large image files (optionnel - décommentez si nécessaire)
+# *.psd
+# *.ai
+# *.eps
+
+# Minified files in plugins (volumineux et régénérables)
+wp-content/plugins/*/assets/js/*.min.js
+wp-content/plugins/*/assets/css/*.min.css
+wp-content/plugins/*/dist/
+wp-content/plugins/*/node_modules/
+wp-content/plugins/*/vendor/
+
+# Elementor upload folder
+wp-content/uploads/elementor/
+
+# RevSlider exports
+wp-content/plugins/revslider/public/assets/assets/
+wp-content/plugins/revslider/sr6/assets/
+
+# WP Rocket cache
+wp-content/wp-rocket-config/
+wp-content/busting/
+
+# Autoptimize cache
+wp-content/cache/autoptimize/
+
+# WP Super Cache
+wp-content/cache/supercache/
+
+# W3 Total Cache
+wp-content/cache/w3tc-config/
+
+# Duplicator
+wp-snapshots/
+wp-content/backups-dup-lite/
+wp-content/backups-dup-pro/
+
+# UpdraftPlus
+wp-content/updraft/
+
+# All-in-One WP Migration
+wp-content/ai1wm-backups/
+
+# Languages mo files (peuvent être régénérés)
+*.mo
+
+# But keep these files
+!.gitignore
+!README.md
+!CLAUDE.md
